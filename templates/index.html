@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aplikasi Web Kematangan &amp; Kemanisan Buah Apel</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#127822;</span>
+      <div>
+        <h1>Aplikasi Web Kematangan &amp; Kemanisan Buah Apel</h1>
+        <p>Analisis dari citra RGB dan multispektral</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Panel kiri: masukan -->
+    <section class="panel" aria-labelledby="judul-input">
+      <h2 id="judul-input">Masukan Citra</h2>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" role="tab" data-tab="rgb" aria-selected="true">Citra RGB <small></small></button>
+        <button class="tab" role="tab" data-tab="multispektral" aria-selected="false">Citra Multispektral <small></small></button>
+      </div>
+
+      <!-- Tab RGB -->
+      <div class="tab-content active" id="tab-rgb">
+        <div class="source-toggle">
+          <button class="chip active" data-source="upload">Unggah Berkas</button>
+          <button class="chip" data-source="camera">Kamera</button>
+        </div>
+
+        <div id="rgb-upload">
+          <label class="dropzone" id="drop-rgb" for="file-rgb">
+            <span class="dz-icon">&#128247;</span>
+            <strong>Tarik &amp; lepas citra di sini</strong>
+            <span>atau klik untuk memilih berkas (.jpg, .jpeg, .png)</span>
+          </label>
+          <input type="file" id="file-rgb" accept=".jpg,.jpeg,.png" hidden>
+        </div>
+
+        <div id="rgb-camera" hidden>
+          <div class="camera-box">
+            <video id="video" autoplay playsinline muted></video>
+            <p id="camera-msg" class="hint">Kamera belum aktif.</p>
+          </div>
+          <div class="row">
+            <button class="btn secondary" id="btn-camera-start">Aktifkan Kamera</button>
+            <button class="btn" id="btn-camera-capture" disabled>Ambil Foto</button>
+          </div>
+        </div>
+
+        <div class="preview-box" id="preview-rgb" hidden>
+          <p class="label">Pratinjau citra</p>
+          <img id="img-rgb" alt="Pratinjau citra RGB">
+          <p class="file-meta" id="meta-rgb"></p>
+        </div>
+      </div>
+
+      <!-- Tab Multispektral -->
+      <div class="tab-content" id="tab-multispektral">
+        <label class="dropzone" id="drop-multi" for="file-multi">
+          <span class="dz-icon">&#128225;</span>
+          <strong>Tarik &amp; lepas citra multispektral</strong>
+          <span>atau klik untuk memilih berkas (9 panel, .jpg atau .png)</span>
+        </label>
+        <input type="file" id="file-multi" accept=".png,.jpg,.jpeg" hidden>
+
+        <div class="preview-box" id="preview-multi" hidden>
+          <p class="label">Berkas terpilih</p>
+          <img id="img-multi" alt="Pratinjau citra multispektral" hidden>
+          <div class="file-card" id="card-multi" hidden>
+            <span class="fc-icon">&#128196;</span>
+            <div>
+              <strong id="fc-name"></strong>
+              <span id="fc-size"></span>
+              <em>Pratinjau tidak tersedia untuk format ini.</em>
+            </div>
+          </div>
+        </div>
+        <p class="hint">Gunakan citra gabungan berformat dataset: 9 panel berdampingan (1 gelap + 8 cahaya LED). Hasil: kematangan dan kemanisan.</p>
+      </div>
+
+      <div class="row actions">
+        <button class="btn primary" id="btn-predict" disabled>Prediksi</button>
+        <button class="btn ghost" id="btn-reset">Atur Ulang</button>
+      </div>
+    </section>
+
+    <!-- Panel kanan: hasil -->
+    <section class="panel" aria-labelledby="judul-hasil" aria-live="polite">
+      <h2 id="judul-hasil">Hasil Prediksi</h2>
+
+      <div class="placeholder" id="result-empty">
+        <span class="dz-icon">&#127823;</span>
+        <p>Pilih citra apel lalu tekan <strong>Prediksi</strong>.</p>
+      </div>
+
+      <div class="loading" id="result-loading" hidden>
+        <div class="spinner"></div>
+        <p>Memproses citra&hellip;</p>
+      </div>
+
+      <div class="error" id="result-error" hidden></div>
+
+      <div id="multi-box" hidden>
+        <div id="multi-results"></div>
+        <p class="hint" id="multi-time"></p>
+        <p class="hint">Hasil hanya berlaku pada kondisi dataset. Kelas kematangan adalah tahap kronologis, bukan pengukuran fisiologis.</p>
+      </div>
+
+      <div id="result-box" hidden>
+        <div class="badge-row">
+          <span class="badge" id="badge">-</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <span class="label">Confidence Score</span>
+            <strong id="confidence">-</strong>
+          </div>
+          <div class="metric">
+            <span class="label">Waktu Inferensi</span>
+            <strong id="inference">-</strong>
+          </div>
+        </div>
+
+        <p class="label">Probabilitas per kelas</p>
+        <div id="bars" class="bars"></div>
+
+        <div class="reco">
+          <p class="label">Rekomendasi penanganan pascapanen</p>
+          <p id="reco-text"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Capstone Project &middot; Kematangan &amp; Kemanisan Buah Apel</footer>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

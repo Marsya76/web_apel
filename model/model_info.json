@@ -1,0 +1,11 @@
+{
+  "architecture": "ResNet50",
+  "input_scale": "0-1",
+  "img_size": 224,
+  "class_names": [
+    "Mentah",
+    "Setengah Matang",
+    "Matang"
+  ],
+  "macro_f1": 91.53
+}

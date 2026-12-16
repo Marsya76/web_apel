@@ -1,0 +1,10 @@
+.venv/
+.venv_tfjs/
+.venv_tf310/
+__pycache__/
+runs/
+results/
+data/
+cache/
+dataset_cropped/
+static/tfjs_*/
